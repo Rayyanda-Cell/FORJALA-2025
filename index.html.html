@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Forum Kinerja - Hotel Banda Aceh</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    h1 { text-align: center; padding: 20px; background: #003366; color: white; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 10px;}
+    th, td { border: 1px solid #ddd; padding: 6px; text-align: left; vertical-align: top; }
+    th { background-color: #003366; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    .leaflet-popup-content img { width: 250px; height: auto; margin-bottom: 8px; border-radius: 6px; }
+    .map { height: 600px; margin: 10px; border: 2px solid #003366; }
+    .gov-rate { margin: 0; padding-left: 18px; }
+    .icon-btn { text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<h1>FORUM KINERJA PELAKSANAAN ANGGARAN TAHUN ANGGARAN 2025</h1>
+
+<div id="map" class="map"></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nama Hotel</th>
+      <th>Alamat</th>
+      <th>Kontak</th>
+      <th>Jarak (km)</th>
+      <th>Waktu (menit)</th>
+      <th>Government Rate</th>
+      <th>Website</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Hermes Palace</td><td>Jl. T Panglima Nyak Makam</td><td>0852-7798-7201</td><td>0.85</td><td>3</td><td>Deluxe: 1.175.000<br>Business Room: 1.390.000</td><td><a class="icon-btn" href="https://hermespalacehotel.com" target="_blank">🌐</a></td></tr>
+    <tr><td>Kyriad</td><td>Jl. Tgk. Moh. Daud Beureueh</td><td>0813-6050-0347</td><td>4</td><td>10</td><td>Deluxe Premiere Room: 1.088.000<br>Family Room: 1.388.000</td><td><a class="icon-btn" href="https://muraya-aceh.kyriad.com/en-us/?utm_content=partoo&utm_medium=seo-bgp&utm_source=google" target="_blank">🌐</a></td></tr>
+    <tr><td>Grand Nanggroe</td><td>Cot Masjid, Kec. Lueng Bata</td><td>0812-6965-348</td><td>4.6</td><td>11</td><td>Deluxe: 770.000</td><td><a class="icon-btn" href="https://maps.app.goo.gl/Loj54UPammAPJHtGA" target="_blank">🌐</a></td></tr>
+    <tr><td>Hilani Boutique</td><td>Cot Masjid, Kec. Lueng Bata</td><td>0852-7172-9800</td><td>5.2</td><td>14</td><td>Executive King: 550.000</td><td><a class="icon-btn" href="https://maps.app.goo.gl/Ab641PUvtqdF8fmx6" target="_blank">🌐</a></td></tr>
+    <tr><td>Portola Grand Arabia</td><td>Kp. Baru, Baiturrahman</td><td>0811-6505-200</td><td>6</td><td>15</td><td>Deluxe: 630.000<br>Grand Deluxe: 784.000</td><td><a class="icon-btn" href="https://parksidehotels.co.id/hotels/portola-grand-arabia-hotel/" target="_blank">🌐</a></td></tr>
+    <tr><td>Alhambra</td><td>Sp. Lima, Kec. Kuta Alam</td><td>0812-6070-6208</td><td>4</td><td>10</td><td>Deluxe: 600.000<br>Executive: 700.000</td><td><a class="icon-btn" href="https://alhambrahotelbandaaceh.com/en/" target="_blank">🌐</a></td></tr>
+    <tr><td>Ayani</td><td>Peunayong, Kec. Kuta Alam</td><td>0852-6016-6208</td><td>4.7</td><td>13</td><td>Superior: 770.000<br>Business: 1.500.000</td><td><a class="icon-btn" href="http://ayanihotel.com" target="_blank">🌐</a></td></tr>
+    <tr><td>The Pade</td><td>Daroy Kameu, Kec. Darul Imarah</td><td>0813-6048-8860</td><td>9.4</td><td>21</td><td>Deluxe: 850.000<br>Grand Deluxe: 1.500.000</td><td><a class="icon-btn" href="http://thepade.com" target="_blank">🌐</a></td></tr>
+    <tr><td>Kumala</td><td>Lamteh, Kec. Ulee Kareng</td><td>0811-6835-855</td><td>1.6</td><td>5</td><td>Executive: 545.000<br>Business: 780.000</td><td><a class="icon-btn" href="https://kumalahotels.com/" target="_blank">🌐</a></td></tr>
+  </tbody>
+</table>
+
+<script>
+  var map = L.map('map').setView([5.55, 95.34], 13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19
+  }).addTo(map);
+
+  var officeIcon = L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png', iconSize: [30, 30] });
+  var hotelIcon = L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/139/139899.png', iconSize: [30, 30] });
+
+  // BPK Aceh
+  L.marker([5.55952312822001, 95.34430114417827], {icon: officeIcon}).addTo(map)
+    .bindPopup("<b>BPK Perwakilan Aceh</b><br><img src='https://lh3.googleusercontent.com/gps-cs-s/AC9h4nr2Lo3rWrmlpdG1ADf6eBMeFaa9Zkor65ja55cQDTHOTHT6q5w69IrCuM43f0hc-5uabArmrf1MkQGKG2VHGWSBN6ypdZXuGIU9MRrHsF5dwhXr4MrVA9sdAE6_0ZJP1PrmTOeC9w=s680-w680-h510-rw' alt='BPK'>");
+
+  // Hotel data
+  var hotels = [
+    {
+      name: "Hermes Palace",
+      star: "⭐⭐⭐⭐⭐",
+      addr: "Jl. T Panglima Nyak Makam",
+      contact: "0852-7798-7201",
+      dist: "0.85 km",
+      time: "3 menit",
+      rate: ["Deluxe Room: 1.175.000","Business Room: 1.390.000"],
+      web: "https://hermespalacehotel.com",
+      lat: 5.55612993725398, lon: 95.34377008650695,
+      img: "https://lh3.googleusercontent.com/gps-cs-s/AC9h4npYoLV6DHSgx8jxb6JYD3KSxEcOd0yZVrB-KBcsVT_URc4H0DKvkaQQBQ4eUa3UNzM4-zObGj2uworH-rSmNuTmXcU-uQ_4Mlpwc5ceJFeu7rHzY8EhSJsJoCMXa91OEyEznMn_=s680-w680-h510-rw"
+    },
+    {
+      name: "Kyriad",
+      star: "⭐⭐⭐⭐",
+      addr: "Jl. Tgk. Moh. Daud Beureueh",
+      contact: "0813-6050-0347",
+      dist: "4 km",
+      time: "10 menit",
+      rate: ["Deluxe Premiere Room: 1.088.000","Family Room: 1.388.000"],
+      web: "https://muraya-aceh.kyriad.com/en-us/?utm_content=partoo&utm_medium=seo-bgp&utm_source=google",
+      lat: 5.5567008139061596, lon: 95.32235872311675,
+      img: "https://lh3.googleusercontent.com/p/AF1QipNzc-ztqRuN8QAu_bNUCmvcPBy1X6uPQuq3mkDQ=s680-w680-h510-rw"
+    },
+    {
+      name: "Grand Nanggroe",
+      star: "⭐⭐⭐",
+      addr: "Cot Masjid, Kec. Lueng Bata",
+      contact: "0812-6965-348",
+      dist: "4.6 km",
+      time: "11 menit",
+      rate: ["Deluxe: 770.000"],
+      web: "https://maps.app.goo.gl/Loj54UPammAPJHtGA",
+      lat: 5.537311769913655, lon: 95.34109950991274,
+      img: "https://lh3.googleusercontent.com/gps-cs-s/AC9h4nrdGVudb6tIIXexzOK6iKuFwZjqABBriEtlMEnq65N0FlprZ_r8Fm1Y7qkia56tdPqIcNWmQJYTXJVTzgzL91rYzkFM1QvFDWVpq7jVurarMvVUAqM4gI6kxFLTC4WcN-y2m0chSYwYGR8z=s680-w680-h510-rw"
+    },
+    {
+      name: "Hilani Boutique",
+      star: "⭐⭐⭐",
+      addr: "Cot Masjid, Kec. Lueng Bata",
+      contact: "0852-7172-9800",
+      dist: "5.2 km",
+      time: "14 menit",
+      rate: ["Executive King: 550.000"],
+      web: "https://maps.app.goo.gl/Ab641PUvtqdF8fmx6",
+      lat: 5.532851165796324, lon: 95.33577773660971,
+      img: "https://lh3.googleusercontent.com/p/AF1QipNYURkTO2BrNGyil--gvPIpUHzyEANv9lI1DR_Y=s680-w680-h510-rw"
+    },
+    {
+      name: "Portola Grand Arabia",
+      star: "⭐⭐⭐",
+      addr: "Kp. Baru, Baiturrahman",
+      contact: "0811-6505-200",
+      dist: "6 km",
+      time: "15 menit",
+      rate: ["Deluxe: 630.000","Grand Deluxe: 784.000"],
+      web: "https://parksidehotels.co.id/hotels/portola-grand-arabia-hotel/",
+      lat: 5.551857386114784, lon: 95.31324252126717,
+      img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/47/b0/8e/getlstd-property-photo.jpg?w=500&h=-1&s=1"
+    },
+    {
+      name: "Alhambra",
+      star: "⭐⭐⭐",
+      addr: "Sp. Lima, Kec. Kuta Alam",
+      contact: "0812-6070-6208",
+      dist: "4 km",
+      time: "10 menit",
+      rate: ["Deluxe: 600.000","Executive: 700.000"],
+      web: "https://alhambrahotelbandaaceh.com/en/",
+      lat: 5.555740006333538, lon: 95.32190416544553,
+      img: "https://lh3.googleusercontent.com/p/AF1QipPu9rTGCKISAh-zOL0X1zXz-Dgca5MSfhEM2rrP=s680-w680-h510-rw"
+    },
+    {
+      name: "Ayani",
+      star: "⭐⭐⭐",
+      addr: "Peunayong, Kec. Kuta Alam",
+      contact: "0852-6016-0374",
+      dist: "4.7 km",
+      time: "13 menit",
+      rate: ["Superior: 770.000","Business: 1.500.000"],
+      web: "http://ayanihotel.com",
+      lat: 5.557300842413299, lon: 95.31922850806406,
+      img: "https://lh3.googleusercontent.com/p/AF1QipMSbd2Lpjs0HyddOxC3i4ruVVRA2ISXrhQSsUQQ=s680-w680-h510-rw"
+    },
+    {
+      name: "The Pade",
+      star: "⭐⭐⭐",
+      addr: "Daroy Kameu, Kec. Darul Imarah",
+      contact: "0813-6048-8860",
+      dist: "9.4 km",
+      time: "21 menit",
+      rate: ["Deluxe: 850.000","Grand Deluxe: 1.500.000"],
+      web: "http://thepade.com",
+      lat: 5.517464639686424, lon: 95.31677050962354,
+      img: "https://lh3.googleusercontent.com/proxy/r2kp91yVyzB6DdahBS8UXk6aGA1chNX9lx5jOSy1oItAC1yaZbgVYExGR4KJpWWTMFkrs9Lf_vB3jAAlK-d9EBtiniwbhPfJflK1KZSOB_n_wx4Of69FALC8ByBST5gCoRKa8TmtIJIqNraSaL6mG6uJfOFeKg=s680-w680-h510-rw"
+    },
+    {
+      name: "Kumala",
+      star: "⭐⭐",
+      addr: "Lamteh, Kec. Ulee Kareng",
+      contact: "0811-6835-855",
+      dist: "1.6 km",
+      time: "5 menit",
+      rate: ["Executive: 545.000","Business: 780.000"],
+      web: "https://kumalahotels.com/",
+      lat: 5.551560981350627, lon: 95.34532175224206,
+      img: "https://lh3.googleusercontent.com/p/AF1QipPwFRhNBuN6gdWbR6B5S1M_cBhNDCQVV9OjK9Fj=s680-w680-h510-rw"
+    }
+  ];
+
+  hotels.forEach(h => {
+    var popup = "<img src='"+h.img+"' alt='"+h.name+"'><br>" +
+                "<b>"+h.name+"</b><br>" +
+                h.star + "<br>" +
+                h.addr + "<br>" +
+                "☎ "+h.contact+"<br>" +
+                "Jarak: "+h.dist+"<br>" +
+                "Waktu: "+h.time+"<br>" +
+                "<b>Government Rate:</b><ul class='gov-rate'>";
+    h.rate.forEach(r => popup += "<li>"+r+"</li>");
+    popup += "</ul><a href='"+h.web+"' target='_blank'>🌐 Website</a>";
+    L.marker([h.lat, h.lon], {icon: hotelIcon}).addTo(map).bindPopup(popup);
+  });
+</script>
+
+</body>
+</html>
